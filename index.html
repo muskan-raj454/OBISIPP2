@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>🌡 Temperature Converter</h1>
+
+        <!-- Temperature Input -->
+        <div class="input-box">
+            <label>Enter Temperature</label>
+            <input type="text" id="temp">
+        </div>
+
+        <!-- FROM Menu -->
+        <div class="input-box">
+            <label>Convert From</label>
+            <select id="fromUnit">
+                <option value="">Select Unit</option>
+                <option value="C">Celsius</option>
+                <option value="F">Fahrenheit</option>
+                <option value="K">Kelvin</option>
+            </select>
+        </div>
+
+        <!-- TO Menu -->
+        <div class="input-box">
+            <label>Convert To</label>
+            <select id="toUnit">
+                <option value="">Select Unit</option>
+                <option value="C">Celsius</option>
+                <option value="F">Fahrenheit</option>
+                <option value="K">Kelvin</option>
+            </select>
+        </div>
+
+        <button onclick="convertTemp()">Convert</button>
+
+        <div class="result" id="result"></div>
+
+    </div>
+</div>
+
+<script>
+
+function convertTemp() {
+
+    let temp = document.getElementById("temp").value;
+    let from = document.getElementById("fromUnit").value;
+    let to = document.getElementById("toUnit").value;
+    let resultDiv = document.getElementById("result");
+
+    // Input validation
+    if (temp === "" || isNaN(temp)) {
+        resultDiv.innerHTML = "❌ Invalid Input! Please enter numbers only.";
+        return;
+    }
+
+    if (from === "" || to === "") {
+        resultDiv.innerHTML = "❌ Invalid Choice! Please select units properly.";
+        return;
+    }
+
+    temp = parseFloat(temp);
+    let result;
+
+    // Multiple conversions
+    if (from === "C" && to === "F") {
+        result = (temp * 9/5) + 32;
+    }
+    else if (from === "F" && to === "C") {
+        result = (temp - 32) * 5/9;
+    }
+    else if (from === "C" && to === "K") {
+        result = temp + 273.15;
+    }
+    else if (from === "K" && to === "C") {
+        result = temp - 273.15;
+    }
+    else if (from === "F" && to === "K") {
+        result = (temp - 32) * 5/9 + 273.15;
+    }
+    else if (from === "K" && to === "F") {
+        result = (temp - 273.15) * 9/5 + 32;
+    }
+    else if (from === to) {
+        result = temp;
+    }
+
+    // Good Output Formatting
+    resultDiv.innerHTML = `
+        ✅ Converted Successfully! <br><br>
+        ${temp} °${from} = <b>${result.toFixed(2)} °${to}</b>
+    `;
+}
+
+</script>
+
+</body>
+</html>
